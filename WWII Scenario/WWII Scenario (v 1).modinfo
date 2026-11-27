@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="d620bccb-50a2-4890-8bf3-c7d60d4585e4" version="1">
+  <Properties>
+    <Name>World War II (1933 / 1942)</Name>
+    <Stability>Beta</Stability>
+    <Teaser>The Second World War from January 1933 or December 1942.</Teaser>
+    <Description>Two start dates on a 180x100 Mercator Earth: January 1933 (Hitler takes power, the world at peace, the Soviet Union must go to war between 1945 and 1950) and December 1942 (Stalingrad, El Alamein, Torch, Guadalcanal - every historical belligerent already at war). Eight great powers with historical leaders, 41 minor nations, 400+ historically placed cities and the armies, fleets and air forces of each date. One year = 4 turns.</Description>
+    <Authors>Civilization V WWII project</Authors>
+    <HideSetupGame>1</HideSetupGame>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <MinCompatibleSaveVersion>0</MinCompatibleSaveVersion>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer>
+    <SupportsMultiplayer>1</SupportsMultiplayer>
+    <SupportsHotSeat>0</SupportsHotSeat>
+    <SupportsMac>1</SupportsMac>
+    <ReloadAudioSystem>0</ReloadAudioSystem>
+    <ReloadLandmarkSystem>0</ReloadLandmarkSystem>
+    <ReloadStrategicViewSystem>1</ReloadStrategicViewSystem>
+    <ReloadUnitSystem>0</ReloadUnitSystem>
+  </Properties>
+  <Dependencies>
+    <Dlc id="8871E748-29A4-4910-8C57-8C99E32D0167" minversion="0" maxversion="999" />
+    <Dlc id="6DA07636-4123-4018-B643-6575B4EC336B" minversion="0" maxversion="999" />
+  </Dependencies>
+  <References />
+  <Blocks />
+  <Files>
+    <File md5="FBB1BF13FB0E70E697FDBBC48209A708" import="1">TopPanel.lua</File>
+    <File md5="A1B9702701193B53CAD6641CC80CF5AC" import="1">WWII_CHIANG_Scene.xml</File>
+    <File md5="F7E15F0F5B78D3E40D6C4D78C20066F4" import="1">WWII_CHURCHILL_Scene.xml</File>
+    <File md5="382A2D7E16E0EB6588CB7FB7A3020B9F" import="0">WWII_Civs.sql</File>
+    <File md5="B9330668B91A64694CC654158A2A2EDE" import="1">WWII_DALADIER_Scene.xml</File>
+    <File md5="854D418BF4404F7D7B2F451CA98CEB2D" import="1">WWII_DEGAULLE_Scene.xml</File>
+    <File md5="757BA2BA1C8B7AF1D148588BEAE779F2" import="1">WWII_Data.lua</File>
+    <File md5="C0DE3265452F5A265E469B548AD096B0" import="1">WWII_Earth.Civ5Map</File>
+    <File md5="7FEA2544F60B9AB517AABCC90540EBE8" import="1">WWII_HITLER_Scene.xml</File>
+    <File md5="CD0953AE4CD92F6EC3B734703074E694" import="0">WWII_LoadScreen.lua</File>
+    <File md5="69F5CEF3150C3F97B0B3F4DC54351872" import="0">WWII_LoadScreen.xml</File>
+    <File md5="02467E9CB8FFF7F16F864E33AE5082AB" import="1">WWII_MACDONALD_Scene.xml</File>
+    <File md5="4E525C6BA0410D7EA7FADFA1DD854D22" import="1">WWII_MUSSOLINI_Scene.xml</File>
+    <File md5="530C4ACBADD7A29E649470EA0202EAC7" import="0">WWII_Main.lua</File>
+    <File md5="355816FD5BD995440E0C7C44153D1E3A" import="0">WWII_Main.xml</File>
+    <File md5="EAC0824DA793A5D207BBE09F75CFD2BD" import="0">WWII_Minors.sql</File>
+    <File md5="9DC3489A9452D7D172B8A97C53594993" import="1">WWII_ROOSEVELT_Scene.xml</File>
+    <File md5="C3ECBB1D89DE64DFE1AE6B5FDABD16BB" import="0">WWII_Rules.sql</File>
+    <File md5="3DD53E014E310D97CA23F9D446A93BFB" import="1">WWII_SAITO_Scene.xml</File>
+    <File md5="13D84202244FFFA9DE1D798C822D9542" import="1">WWII_STALIN_Scene.xml</File>
+    <File md5="D51CAE3EC53AFA88F21CB5D6373F9D24" import="1">WWII_TOJO_Scene.xml</File>
+    <File md5="FEB4128D3089CC878508C179E64D0677" import="0">WWII_Text.sql</File>
+    <File md5="AFA1D1110C6B06017206B64ECFE69707" import="1">Art\WWII_CHIANG_DOM.dds</File>
+    <File md5="AFA1D1110C6B06017206B64ECFE69707" import="1">Art\WWII_CHIANG_Scene.dds</File>
+    <File md5="EB596A74ADFDDDC14F7023B1E08605F9" import="1">Art\WWII_CHURCHILL_DOM.dds</File>
+    <File md5="EB596A74ADFDDDC14F7023B1E08605F9" import="1">Art\WWII_CHURCHILL_Scene.dds</File>
+    <File md5="BAF2C54AB06D9E1090E65D3D56816831" import="1">Art\WWII_DALADIER_DOM.dds</File>
+    <File md5="BAF2C54AB06D9E1090E65D3D56816831" import="1">Art\WWII_DALADIER_Scene.dds</File>
+    <File md5="8420A320AF1DAD47ED22D9F41EA78729" import="1">Art\WWII_DEGAULLE_DOM.dds</File>
+    <File md5="8420A320AF1DAD47ED22D9F41EA78729" import="1">Art\WWII_DEGAULLE_Scene.dds</File>
+    <File md5="77ABF2BFE0DC7CE82A3C5D0BED789BB5" import="1">Art\WWII_HITLER_DOM.dds</File>
+    <File md5="77ABF2BFE0DC7CE82A3C5D0BED789BB5" import="1">Art\WWII_HITLER_Scene.dds</File>
+    <File md5="32544699FE68EC51A75C69781B6638B2" import="1">Art\WWII_LeaderAtlas_128.dds</File>
+    <File md5="4B13BCF10F8AC64FB1BDFE09D28A4DA7" import="1">Art\WWII_LeaderAtlas_256.dds</File>
+    <File md5="487B63EF145B8915C8DB3E948B0715D7" import="1">Art\WWII_LeaderAtlas_32.dds</File>
+    <File md5="A64E1E3C3046DD7E211960B0521D5616" import="1">Art\WWII_LeaderAtlas_45.dds</File>
+    <File md5="6470057FC490EB36995B6A010FA60188" import="1">Art\WWII_LeaderAtlas_64.dds</File>
+    <File md5="666FEBDC590C3BE7021EF84401811B18" import="1">Art\WWII_LeaderAtlas_80.dds</File>
+    <File md5="BB37D94E5C89E1C3125339D60BBF8878" import="1">Art\WWII_MACDONALD_DOM.dds</File>
+    <File md5="BB37D94E5C89E1C3125339D60BBF8878" import="1">Art\WWII_MACDONALD_Scene.dds</File>
+    <File md5="DD7E70C2AA6F6F83B1B22FB26BA5C69F" import="1">Art\WWII_MUSSOLINI_DOM.dds</File>
+    <File md5="DD7E70C2AA6F6F83B1B22FB26BA5C69F" import="1">Art\WWII_MUSSOLINI_Scene.dds</File>
+    <File md5="D107D14A34B3E9FB231E688C418891C2" import="1">Art\WWII_ROOSEVELT_DOM.dds</File>
+    <File md5="D107D14A34B3E9FB231E688C418891C2" import="1">Art\WWII_ROOSEVELT_Scene.dds</File>
+    <File md5="77A8FDC6CA207E0AAA85D1C6167C2E09" import="1">Art\WWII_SAITO_DOM.dds</File>
+    <File md5="77A8FDC6CA207E0AAA85D1C6167C2E09" import="1">Art\WWII_SAITO_Scene.dds</File>
+    <File md5="432113EFD88AE078AB2F22F1879E6B0F" import="1">Art\WWII_STALIN_DOM.dds</File>
+    <File md5="432113EFD88AE078AB2F22F1879E6B0F" import="1">Art\WWII_STALIN_Scene.dds</File>
+    <File md5="493622E7ABFB768B1EA4802179D65E59" import="1">Art\WWII_TOJO_DOM.dds</File>
+    <File md5="493622E7ABFB768B1EA4802179D65E59" import="1">Art\WWII_TOJO_Scene.dds</File>
+  </Files>
+  <Actions>
+    <OnModActivated>
+      <UpdateDatabase>WWII_Rules.sql</UpdateDatabase>
+      <UpdateDatabase>WWII_Civs.sql</UpdateDatabase>
+      <UpdateDatabase>WWII_Minors.sql</UpdateDatabase>
+      <UpdateDatabase>WWII_Text.sql</UpdateDatabase>
+    </OnModActivated>
+  </Actions>
+  <EntryPoints>
+    <EntryPoint type="Custom" file="WWII_LoadScreen.xml">
+      <Name>TXT_KEY_WWII_SCENARIO_TITLE</Name>
+      <Description>TXT_KEY_WWII_SCENARIO_DESC</Description>
+    </EntryPoint>
+    <EntryPoint type="InGameUIAddin" file="WWII_Main.xml">
+      <Name>WWII Scenario</Name>
+      <Description>Builds the 1933/1942 world and runs the historical events</Description>
+    </EntryPoint>
+  </EntryPoints>
+</Mod>

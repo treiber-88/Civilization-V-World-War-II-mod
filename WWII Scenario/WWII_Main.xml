@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow">
+	<Box ID="PopupBox" Anchor="C,C" Size="620,400" Color="0,0,0,0" Hidden="1" ConsumeMouse="1">
+		<Grid Anchor="C,C" Size="620,400" Padding="0,0" Style="Grid9DetailFive140">
+			<Label ID="PopupTitle" Anchor="C,T" Offset="0,28" Font="TwCenMT24" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+			<Image Anchor="C,T" Offset="0,62" Texture="bar340x2.dds" Size="340,1"/>
+			<Label ID="PopupText" Anchor="C,T" Offset="0,80" WrapWidth="540" LeadingOffset="-4" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+			<GridButton ID="PopupOK" Anchor="C,B" Offset="0,36" Size="200,42" Style="BaseButton">
+				<Label Anchor="C,C" String="OK" Font="TwCenMT22" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+			</GridButton>
+		</Grid>
+	</Box>
+</Context>
