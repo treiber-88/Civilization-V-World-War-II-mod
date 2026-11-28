@@ -38,19 +38,43 @@ rules.append("INSERT INTO GameOptions (Type, Description, Help, \"Default\", Vis
 T('TXT_KEY_WWII_OPTION_1933', 'WWII: start in January 1933 (unticked = December 1942)')
 # only the eight WWII powers can be picked or filled in by the game (multiplayer lobby, random AI slots)
 rules.append("UPDATE Civilizations SET Playable = 0, AIPlayable = 0 WHERE Type NOT LIKE 'CIVILIZATION_WW2_%' AND Type NOT IN ('CIVILIZATION_MINOR', 'CIVILIZATION_BARBARIAN');")
-# triple production for every nation: a hidden +200% production building that the in-game script puts in every
+# boost production for every nation: a hidden +400% production building (was +200%, doubled on request) that the in-game script puts in every
 # city (and re-adds after founding/capture), plus triple the production from clearing forests
 T('TXT_KEY_BUILDING_WWII_WAR_ECONOMY', 'War Economy')
-T('TXT_KEY_BUILDING_WWII_WAR_ECONOMY_HELP', 'Total war: +200% [ICON_PRODUCTION] Production in this city (production is tripled).')
+T('TXT_KEY_BUILDING_WWII_WAR_ECONOMY_HELP', 'Total war: +400% [ICON_PRODUCTION] Production in this city (five times normal production).')
 rules += [
     "INSERT INTO BuildingClasses (Type, DefaultBuilding, Description) VALUES ('BUILDINGCLASS_WWII_WAR_ECONOMY', 'BUILDING_WWII_WAR_ECONOMY', 'TXT_KEY_BUILDING_WWII_WAR_ECONOMY');",
     "INSERT INTO Buildings (Type, BuildingClass, Cost, FaithCost, GoldMaintenance, PrereqTech, Description, Help, NeverCapture, NukeImmune, "
     "ConquestProb, HurryCostModifier, GreatWorkCount, IconAtlas, PortraitIndex) VALUES ('BUILDING_WWII_WAR_ECONOMY', "
     "'BUILDINGCLASS_WWII_WAR_ECONOMY', -1, -1, 0, NULL, 'TXT_KEY_BUILDING_WWII_WAR_ECONOMY', 'TXT_KEY_BUILDING_WWII_WAR_ECONOMY_HELP', "
     "1, 1, 0, -1, -1, 'BW_ATLAS_1', 19);",
-    "INSERT INTO Building_YieldModifiers (BuildingType, YieldType, Yield) VALUES ('BUILDING_WWII_WAR_ECONOMY', 'YIELD_PRODUCTION', 200);",
+    "INSERT INTO Building_YieldModifiers (BuildingType, YieldType, Yield) VALUES ('BUILDING_WWII_WAR_ECONOMY', 'YIELD_PRODUCTION', 400);",
     "UPDATE BuildFeatures SET Production = Production * 3 WHERE Production > 0;",
 ]
+
+# alliance command: the human takes over every AI great power of their bloc (Axis or Allies) at game start
+rules.append("INSERT INTO GameOptions (Type, Description, Help, \"Default\", Visible) VALUES ('GAMEOPTION_WWII_ALLIANCE', 'TXT_KEY_WWII_OPTION_ALLIANCE', 'TXT_KEY_WWII_OPTION_ALLIANCE_HELP', 0, 1);")
+T('TXT_KEY_WWII_OPTION_ALLIANCE', 'WWII: command your whole alliance (all Axis or all Allied great powers)')
+T('TXT_KEY_WWII_OPTION_ALLIANCE_HELP', 'At the start, the cities and armies of every computer-run great power on your side (Germany, Italy, Japan - or the Soviet Union, Britain, the USA, China, France) are handed to you. In multiplayer each bloc goes to its first human player; other humans keep their own nation.')
+T('TXT_KEY_WWII_ALLIANCE_OFF', 'Command: my nation')
+T('TXT_KEY_WWII_ALLIANCE_ON', 'Command: whole alliance')
+# neighbours do not resent each other's nearby cities or troops (no land disputes, no "aggressive posture").
+# These are global AI weights - the engine cannot scope them to allies - but enemies are at war anyway.
+rules.append("-- no diplomatic anger over nearby cities, border tiles or troops")
+for n in ('OPINION_WEIGHT_LAND_FIERCE', 'OPINION_WEIGHT_LAND_STRONG', 'OPINION_WEIGHT_LAND_WEAK',
+          'LAND_DISPUTE_DISTANT', 'LAND_DISPUTE_FAR', 'LAND_DISPUTE_CLOSE', 'LAND_DISPUTE_NEIGHBORS',
+          'LAND_DISPUTE_EXP_AGGRESSIVE_POSTURE_LOW', 'LAND_DISPUTE_EXP_AGGRESSIVE_POSTURE_MEDIUM',
+          'LAND_DISPUTE_EXP_AGGRESSIVE_POSTURE_HIGH', 'LAND_DISPUTE_EXP_AGGRESSIVE_POSTURE_INCREDIBLE',
+          'LAND_DISPUTE_PLOT_BUY_AGGRESSIVE_POSTURE_LOW', 'LAND_DISPUTE_PLOT_BUY_AGGRESSIVE_POSTURE_MEDIUM',
+          'LAND_DISPUTE_PLOT_BUY_AGGRESSIVE_POSTURE_HIGH', 'LAND_DISPUTE_PLOT_BUY_AGGRESSIVE_POSTURE_INCREDIBLE',
+          'EXPANSION_CAPITAL_DISTANCE_AGGRESSIVE_POSTURE_HIGH', 'EXPANSION_CAPITAL_DISTANCE_AGGRESSIVE_POSTURE_MEDIUM',
+          'EXPANSION_CAPITAL_DISTANCE_AGGRESSIVE_POSTURE_LOW'):
+    rules.append(f"UPDATE Defines SET Value = 0 WHERE Name = '{n}';")
+for n in ('MILITARY_AGGRESSIVE_POSTURE_THRESHOLD_INCREDIBLE', 'MILITARY_AGGRESSIVE_POSTURE_THRESHOLD_HIGH',
+          'MILITARY_AGGRESSIVE_POSTURE_THRESHOLD_MEDIUM', 'MILITARY_AGGRESSIVE_POSTURE_THRESHOLD_LOW',
+          'PLOT_BUYING_POSTURE_INCREDIBLE_THRESHOLD', 'PLOT_BUYING_POSTURE_HIGH_THRESHOLD',
+          'PLOT_BUYING_POSTURE_MEDIUM_THRESHOLD', 'PLOT_BUYING_POSTURE_LOW_THRESHOLD'):
+    rules.append(f"UPDATE Defines SET Value = 1000000 WHERE Name = '{n}';")
 
 # ----------------------------------------------------------------------------------------- majors
 civ = ["-- WWII major powers"]

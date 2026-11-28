@@ -1,7 +1,11 @@
 -- English text
 INSERT OR REPLACE INTO Language_en_US (Tag, Text) VALUES ('TXT_KEY_WWII_OPTION_1933', 'WWII: start in January 1933 (unticked = December 1942)');
 INSERT OR REPLACE INTO Language_en_US (Tag, Text) VALUES ('TXT_KEY_BUILDING_WWII_WAR_ECONOMY', 'War Economy');
-INSERT OR REPLACE INTO Language_en_US (Tag, Text) VALUES ('TXT_KEY_BUILDING_WWII_WAR_ECONOMY_HELP', 'Total war: +200% [ICON_PRODUCTION] Production in this city (production is tripled).');
+INSERT OR REPLACE INTO Language_en_US (Tag, Text) VALUES ('TXT_KEY_BUILDING_WWII_WAR_ECONOMY_HELP', 'Total war: +400% [ICON_PRODUCTION] Production in this city (five times normal production).');
+INSERT OR REPLACE INTO Language_en_US (Tag, Text) VALUES ('TXT_KEY_WWII_OPTION_ALLIANCE', 'WWII: command your whole alliance (all Axis or all Allied great powers)');
+INSERT OR REPLACE INTO Language_en_US (Tag, Text) VALUES ('TXT_KEY_WWII_OPTION_ALLIANCE_HELP', 'At the start, the cities and armies of every computer-run great power on your side (Germany, Italy, Japan - or the Soviet Union, Britain, the USA, China, France) are handed to you. In multiplayer each bloc goes to its first human player; other humans keep their own nation.');
+INSERT OR REPLACE INTO Language_en_US (Tag, Text) VALUES ('TXT_KEY_WWII_ALLIANCE_OFF', 'Command: my nation');
+INSERT OR REPLACE INTO Language_en_US (Tag, Text) VALUES ('TXT_KEY_WWII_ALLIANCE_ON', 'Command: whole alliance');
 INSERT OR REPLACE INTO Language_en_US (Tag, Text) VALUES ('TXT_KEY_CIV_WW2_GERMANY_DESC', 'Greater German Reich');
 INSERT OR REPLACE INTO Language_en_US (Tag, Text) VALUES ('TXT_KEY_CIV_WW2_GERMANY_SHORT_DESC', 'Germany');
 INSERT OR REPLACE INTO Language_en_US (Tag, Text) VALUES ('TXT_KEY_CIV_WW2_GERMANY_ADJECTIVE', 'German');

@@ -82,6 +82,22 @@ local function TeamOf(code)
 	return p and p:GetTeam() or nil
 end
 
+-- a nation that still has cities (an absorbed nation is empty and about to be removed)
+local function Active(code)
+	local p = P(code)
+	return p ~= nil and p:IsAlive() and p:GetNumCities() > 0
+end
+
+local function OptionOn(name)
+	local v = 0
+	if Game.GetCustomOption then v = Game.GetCustomOption(name) or 0 end
+	if v ~= 1 and PreGame.GetGameOption then v = PreGame.GetGameOption(name) or 0 end
+	return v == 1
+end
+
+-- alliance command: code of an absorbed nation -> code of the nation that took it over
+local Absorbed = {}
+
 -------------------------------------------------------------------------------
 -- helpers
 -------------------------------------------------------------------------------
@@ -357,7 +373,7 @@ local function DeclareWars1942()
 	for _, a in ipairs(WWII.Axis) do
 		for _, b in ipairs(WWII.Allies) do
 			local ta, tb = TeamOf(a), TeamOf(b)
-			if ta and tb and not IsPeacePair(a, b) and not Teams[ta]:IsAtWar(tb) then
+			if Active(a) and Active(b) and ta ~= tb and not IsPeacePair(a, b) and not Teams[ta]:IsAtWar(tb) then
 				Teams[ta]:DeclareWar(tb)
 				if Teams[ta].SetPermanentWarPeace then
 					Teams[ta]:SetPermanentWarPeace(tb, true)
@@ -372,7 +388,7 @@ local function MinorRelations(mode)
 	for code, rel in pairs(WWII["MinorRelations" .. mode] or {}) do
 		local minor = P(code)
 		if minor and minor:IsAlive() then
-			local ally = P(rel.ally)
+			local ally = P(Absorbed[rel.ally] or rel.ally)
 			if ally then minor:ChangeMinorCivFriendshipWithMajor(ally:GetID(), 120) end
 			for _, w in ipairs(rel.wars) do
 				local tw = TeamOf(w)
@@ -400,7 +416,11 @@ local function StartingGold(mode)
 	local g = (mode == "1942") and gold1942 or gold1933
 	for code, amount in pairs(g) do
 		local p = P(code)
-		if p then p:SetGold(amount) end
+		if p and not Absorbed[code] then p:SetGold(amount) end
+	end
+	for code, into in pairs(Absorbed) do   -- an absorbed nation's treasury goes to its new commander
+		local p = P(into)
+		if p and g[code] then p:ChangeGold(g[code]) end
 	end
 end
 
@@ -440,7 +460,7 @@ local function LockBlocs1942(locked)
 		for _, a in ipairs(bloc) do
 			for _, b in ipairs(bloc) do
 				local ta, tb = TeamOf(a), TeamOf(b)
-				if ta and tb and ta ~= tb and Teams[ta].SetPermanentWarPeace and not Teams[ta]:IsAtWar(tb) then
+				if Active(a) and Active(b) and ta ~= tb and Teams[ta].SetPermanentWarPeace and not Teams[ta]:IsAtWar(tb) then
 					Teams[ta]:SetPermanentWarPeace(tb, locked)
 				end
 			end
@@ -497,7 +517,7 @@ local function ApplyModeLeaders(mode)
 end
 
 local function GiveWarEconomy(iPlayer)
-	-- hidden +200% production building in every city (re-added after a city is founded or captured)
+	-- hidden +400% production building in every city (re-added after a city is founded or captured)
 	local row = GameInfo.Buildings.BUILDING_WWII_WAR_ECONOMY
 	if not row then return end
 	local function give(p)
@@ -509,6 +529,79 @@ local function GiveWarEconomy(iPlayer)
 	end
 	if iPlayer then give(Players[iPlayer]) return end
 	for i = 0, GameDefines.MAX_CIV_PLAYERS - 1 do give(Players[i]) end
+end
+
+local function AbsorbNation(src, dst)
+	-- hand every city and unit of src to dst (alliance command)
+	local units = {}
+	for u in src:Units() do
+		units[#units + 1] = { id = u:GetID(), type = u:GetUnitType(), x = u:GetX(), y = u:GetY(),
+		                      xp = u:GetExperience(), dmg = u:GetDamage() }
+	end
+	for _, e in ipairs(units) do
+		local u = src:GetUnitByID(e.id)
+		if u then u:Kill(false, -1) end
+	end
+	local cities = {}
+	for city in src:Cities() do
+		cities[#cities + 1] = { city = city, x = city:GetX(), y = city:GetY(), pop = city:GetPopulation(), name = city:GetName() }
+	end
+	local palace = ID("Buildings", "BUILDING_PALACE")
+	for _, c in ipairs(cities) do
+		dst:AcquireCity(c.city, false, true)   -- a gift, not a conquest: no resistance, no population loss
+		local nc = Map.GetPlot(c.x, c.y):GetPlotCity()
+		if nc then
+			nc:SetName(c.name)
+			if nc:GetPopulation() ~= c.pop then nc:SetPopulation(c.pop, true) end
+			if palace and nc:GetNumRealBuilding(palace) > 0 and not nc:IsCapital() then nc:SetNumRealBuilding(palace, 0) end
+		end
+	end
+	for _, e in ipairs(units) do
+		local u = dst:InitUnit(e.type, e.x, e.y)
+		if u then
+			if e.xp and e.xp > 0 then u:SetExperience(e.xp) end
+			if e.dmg and e.dmg > 0 then u:SetDamage(e.dmg) end
+		end
+	end
+	Log("absorbed " .. #cities .. " cities and " .. #units .. " units")
+end
+
+local function AllianceCommand()
+	-- each bloc goes to its first human player; the other computer-run great powers of that bloc are absorbed.
+	-- Human-run nations are never absorbed (multiplayer: a second human on the same side keeps their nation).
+	Absorbed = {}
+	for _, bloc in ipairs({WWII.Axis, WWII.Allies}) do
+		local commander = nil
+		for _, code in ipairs(bloc) do
+			local p = P(code)
+			if p and p:IsAlive() and p:IsHuman() and (commander == nil or p:GetID() < P(commander):GetID()) then commander = code end
+		end
+		if commander then
+			for _, code in ipairs(bloc) do
+				local p = P(code)
+				if code ~= commander and p and p:IsAlive() and not p:IsHuman() then
+					Log("alliance command: " .. code .. " -> " .. commander)
+					AbsorbNation(p, P(commander))
+					Absorbed[code] = commander
+				end
+			end
+		end
+	end
+end
+
+local function AllyFriendship1942()
+	-- members of the same bloc start with a declaration of friendship (where the engine allows forcing one)
+	for _, bloc in ipairs({WWII.Axis, WWII.Allies}) do
+		for _, a in ipairs(bloc) do
+			for _, b in ipairs(bloc) do
+				local pa, pb = P(a), P(b)
+				if a < b and Active(a) and Active(b) and pa.DoForceDoF and not (pa.IsDoF and pa:IsDoF(pb:GetID())) then
+					local ok, err = pcall(function() pa:DoForceDoF(pb:GetID()) end)
+					if not ok then Log("friendship " .. a .. "-" .. b .. " failed: " .. tostring(err)) end
+				end
+			end
+		end
+	end
 end
 
 local function SetupDone()
@@ -549,6 +642,7 @@ function WWII_Setup()
 		end
 	end)
 	Step("units", SpawnUnits, mode)
+	if OptionOn("GAMEOPTION_WWII_ALLIANCE") then Step("alliance command", AllianceCommand) end
 	Step("resources", CoverResourceDeficits)
 	Step("war economy", GiveWarEconomy)
 	Step("production", StartProduction)
@@ -558,6 +652,7 @@ function WWII_Setup()
 	if mode == "1942" then
 		Step("wars", DeclareWars1942)
 		Step("bloc peace", LockBlocs1942, true)
+		Step("allied friendship", AllyFriendship1942)
 		Step("rename minors", RenameMinors1942)
 		if Game.SetStartYear then pcall(function() Game.SetStartYear(1942) end) end
 	end
@@ -633,7 +728,7 @@ local function OnTurn()
 			local missing = 0
 			for _, a in ipairs(WWII.Axis) do for _, b in ipairs(WWII.Allies) do
 				local ta, tb = TeamOf(a), TeamOf(b)
-				if ta and tb and not IsPeacePair(a, b) and not Teams[ta]:IsAtWar(tb) then missing = missing + 1 end
+				if Active(a) and Active(b) and ta ~= tb and not IsPeacePair(a, b) and not Teams[ta]:IsAtWar(tb) then missing = missing + 1 end
 			end end
 			if missing > 0 then
 				Step("meet", MeetEveryone)

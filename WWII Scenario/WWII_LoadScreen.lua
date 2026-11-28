@@ -25,6 +25,7 @@ kNumMinors = 41;
 
 g_Mode = "1942";
 g_CurrentCode = nil;   -- nil = random
+g_Alliance = false;    -- true = the player commands every great power of their bloc
 
 ----------------------------------------------------------------
 function OnBack()
@@ -66,6 +67,7 @@ Controls.StartButton:RegisterCallback(Mouse.eLClick, function()
 
 	PreGame.SetGameOption("GAMEOPTION_WWII_1942", (g_Mode == "1942") and 1 or 0);
 	PreGame.SetGameOption("GAMEOPTION_WWII_1933", (g_Mode == "1933") and 1 or 0);
+	PreGame.SetGameOption("GAMEOPTION_WWII_ALLIANCE", g_Alliance and 1 or 0);
 	PreGame.SetGameOption("GAMEOPTION_NO_BARBARIANS", 1);
 	PreGame.SetGameOption("GAMEOPTION_NO_GOODY_HUTS", 1);
 	PreGame.SetGameOption("GAMEOPTION_NO_CITY_RAZING", 1);
@@ -120,6 +122,13 @@ function SetMode(mode)
 	SetPlayer(g_CurrentCode);
 end
 
+function SetAlliance(on)
+	g_Alliance = on;
+	local key = on and "TXT_KEY_WWII_ALLIANCE_ON" or "TXT_KEY_WWII_ALLIANCE_OFF";
+	Controls.AllianceLabel:SetText((on and "[COLOR_POSITIVE_TEXT]" or "") .. Locale.ConvertTextKey(key) .. (on and "[ENDCOLOR]" or ""));
+	Controls.AllianceButton:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_WWII_OPTION_ALLIANCE_HELP"));
+end
+
 function Initialize()
 	local defaultDifficulty = GameInfo.HandicapInfos["HANDICAP_PRINCE"] or GameInfo.HandicapInfos()();
 	g_CurrentDifficulty = defaultDifficulty.ID;
@@ -141,6 +150,7 @@ function Initialize()
 	Controls.CivilizationButton:RegisterCallback(Mouse.eLClick, function() ToggleCivSelection() end);
 	Controls.Mode1933:RegisterCallback(Mouse.eLClick, function() SetMode("1933") end);
 	Controls.Mode1942:RegisterCallback(Mouse.eLClick, function() SetMode("1942") end);
+	Controls.AllianceButton:RegisterCallback(Mouse.eLClick, function() SetAlliance(not g_Alliance) end);
 
 	Controls.DifficultyStack:CalculateSize();
 	Controls.DifficultyStack:ReprocessAnchoring();
@@ -148,6 +158,7 @@ function Initialize()
 
 	BuildCivSelectList();
 	SetMode("1942");
+	SetAlliance(false);
 end
 
 function ToggleCivSelection()

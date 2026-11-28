@@ -155,6 +155,9 @@
 				<GridButton ID="Mode1942" Style="SmallButton" Size="190,36" StateOffsetIncrement="0,0">
 					<Label ID="Mode1942Label" Anchor="C,C" Offset="0,0" String="TXT_KEY_WWII_MODE_1942" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
 				</GridButton>
+				<GridButton ID="AllianceButton" Style="SmallButton" Size="240,36" StateOffsetIncrement="0,0">
+					<Label ID="AllianceLabel" Anchor="C,C" Offset="0,0" String="TXT_KEY_WWII_ALLIANCE_OFF" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+				</GridButton>
 			</Stack>
 			<!-- Back Button -->
 			<GridButton Anchor="L,B" Style="SmallButton" Size="150,32" Offset="38,54" StateOffsetIncrement="0,0" ID="BackButton">
